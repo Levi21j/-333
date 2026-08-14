@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pár dolog a szerelmemnek 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fce4ec;
+      background-image: radial-gradient(circle at 10% 30%, #fff0f5 0%, #fce4ec 80%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', 'Brush Script MT', cursive, sans-serif;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 720px;
+      width: 100%;
+      background: rgba(255, 245, 248, 0.7);
+      backdrop-filter: blur(2px);
+      border-radius: 60px 60px 40px 40px;
+      box-shadow: 0 20px 40px rgba(200, 100, 130, 0.25);
+      padding: 30px 25px 40px;
+      border: 1px solid #ffd9e6;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    h1, h2, h3, .fancy-text {
+      font-family: 'Brush Script MT', cursive, 'Segoe UI', sans-serif;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    .main-title {
+      font-size: 2.6rem;
+      color: #a1435a;
+      text-shadow: 2px 2px 10px rgba(255, 120, 160, 0.3);
+      margin-bottom: 20px;
+      word-break: break-word;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin: 20px 0;
+    }
+
+    .btn {
+      background: #ffe2eb;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 60px;
+      font-size: 1.2rem;
+      font-family: 'Segoe UI', cursive, sans-serif;
+      font-weight: 600;
+      color: #7a3b4b;
+      box-shadow: 0 4px 12px rgba(200, 80, 120, 0.2);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid #ffb7c9;
+      flex: 1 1 auto;
+      min-width: 140px;
+      letter-spacing: 0.5px;
+    }
+
+    .btn:hover {
+      transform: scale(1.04);
+      background: #ffd6e3;
+      box-shadow: 0 6px 16px rgba(200, 80, 120, 0.3);
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .romantic-card {
+      background: #fff9fb;
+      padding: 25px 22px;
+      border-radius: 50px 20px 50px 20px;
+      box-shadow: inset 0 0 0 2px #ffd9e6, 0 12px 24px rgba(180, 80, 110, 0.1);
+      margin: 20px 0;
+      text-align: left;
+      font-family: 'Brush Script MT', cursive, 'Segoe UI', sans-serif;
+      font-size: 1.4rem;
+      line-height: 1.8;
+      color: #3f2a30;
+      border: 1px solid #ffc1d2;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .romantic-card p {
+      margin-bottom: 10px;
+    }
+
+    .bubble {
+      background: #ffd9e6;
+      padding: 14px 28px;
+      border-radius: 80px 20px 80px 20px;
+      display: inline-block;
+      font-size: 1.4rem;
+      font-family: 'Brush Script MT', cursive, 'Segoe UI', sans-serif;
+      font-weight: bold;
+      color: #672f3f;
+      box-shadow: 0 6px 0 #dba5b8;
+      border: 1px solid #fbb8cd;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      margin: 10px 0;
+      letter-spacing: 0.5px;
+    }
+
+    .bubble:hover {
+      transform: scale(1.03);
+      background: #ffc9dd;
+    }
+
+    .bubble:active {
+      transform: scale(0.94);
+    }
+
+    .split-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .split-col {
+      flex: 1 1 200px;
+      background: #fff4f8;
+      border-radius: 30px;
+      padding: 16px 12px;
+      border: 1px solid #ffc1d2;
+      box-shadow: 0 4px 12px rgba(200, 80, 120, 0.08);
+      text-align: left;
+    }
+
+    .split-col h3 {
+      font-size: 2rem;
+      font-family: 'Brush Script MT', cursive;
+      color: #a1435a;
+      border-bottom: 2px dashed #ffb7c9;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .split-col ul {
+      list-style: none;
+      padding-left: 6px;
+    }
+
+    .split-col li {
+      font-family: 'Segoe UI', cursive, sans-serif;
+      font-size: 1rem;
+      padding: 6px 0;
+      border-bottom: 1px dotted #ffd9e6;
+      color: #3f2a30;
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .split-col li::before {
+      content: "✧";
+      color: #c95b78;
+      margin-right: 6px;
+      font-size: 1.1rem;
+    }
+
+    .note-entry {
+      background: #fff9fb;
+      padding: 20px 18px;
+      border-radius: 30px 10px 30px 10px;
+      box-shadow: inset 0 0 0 2px #ffd9e6;
+      margin: 18px 0;
+      text-align: left;
+      font-family: 'Segoe UI', 'Brush Script MT', cursive, sans-serif;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #2f1e24;
+      border-left: 6px solid #ffb0c8;
+    }
+
+    .note-entry strong {
+      color: #b24b67;
+    }
+
+    .fade-in {
+      animation: fadeUp 0.5s ease;
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .small-text {
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    .flex-center {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* fight buttons */
+    .fight-btn {
+      transition: all 0.15s ease;
+      cursor: pointer;
+      border: none;
+      background: #ffe2eb;
+      padding: 12px 24px;
+      border-radius: 60px;
+      font-weight: 600;
+      color: #7a3b4b;
+      border: 1px solid #ffb7c9;
+      box-shadow: 0 4px 8px rgba(200, 80, 120, 0.1);
+      font-family: 'Segoe UI', cursive, sans-serif;
+      font-size: 1.2rem;
+    }
+
+    .fight-btn:active {
+      transform: scale(0.92);
+    }
+
+    .final-message {
+      font-size: 2rem;
+      line-height: 1.4;
+      color: #852f4a;
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 20px 12px; }
+      .main-title { font-size: 2rem; }
+      .btn { font-size: 1rem; min-width: 100px; padding: 12px 16px; }
+      .romantic-card { font-size: 1.2rem; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container" id="appContainer">
+  <!-- PAGE 1 -->
+  <div id="page1" class="page active">
+    <h1 class="main-title">Pár dolog a szerelmemnek💖</h1>
+    <div class="btn-group">
+      <button class="btn" data-next="page2">Aww de cuki vagy</button>
+      <button class="btn" data-next="page2">Awwww de cuki vagyy</button>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div id="page2" class="page">
+    <div class="fade-in">
+      <p style="font-size:1.2rem; color:#7a3b4b; font-weight:500;">Képzelldd valentin napon (is) el akartam volna mondani h szeretlek de mivel nyilván pont akkor nem volt ilyen anonim levél ezért nem mondtam el, de megtalaltam a levelet akit írtam volna😭🤭:</p>
+      <div class="romantic-card">
+Szia! 
+Figyelj, 
+Nem érdekel, hogy csak barátok vagyunk, idegenek vagy már nem is beszélünk egymással.
+Ha hajnali kettőkor szükséged van valakire... hívj fel. És én fel fogom venni. 
+Itt leszek bármiről legyen szó. Még ha a vonal végén csak a lélegzeted hallatszik is. 
+Szeretném, hogy tudd, és itt leszek neked. 
+Ígérem.
+      </div>
+      <div class="bubble" data-next="page3">Peak romantika🥀</div>
+    </div>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div id="page3" class="page">
+    <div class="fade-in">
+      <p style="font-size:1.3rem; color:#7a3b4b; font-weight:500;">Aztán írtam neked egy verset (elég szarr lettt😭</p>
+      <div class="romantic-card" style="font-size:1.5rem; text-align:center; font-family: 'Brush Script MT', cursive;">
+I will love you today<br>
+tomorrow<br>
+Every day that comes<br>
+And every day that has passed<br>
+I will love you through happiness<br>
+And i will love you through trials<br>
+You will never<br>
+ever<br>
+Have to second-guess<br>
+My love for you
+      </div>
+      <div class="flex-center" style="margin-top:20px;">
+        <button class="fight-btn" id="btnGood" data-next="page4">Uuu de joo nagyon cuki vagyy</button>
+        <button class="fight-btn" id="btnMeh">Ehh lehetne jobb is</button>
+      </div>
+      <p id="mehCounter" style="margin-top:10px; font-size:0.9rem; color:#a1435a; opacity:0.6;">(kattints az "ehh"-re, ha mersz)</p>
+    </div>
+  </div>
+
+  <!-- PAGE 4 -->
+  <div id="page4" class="page">
+    <div class="fade-in">
+      <div class="note-entry">
+        <strong>amugyyy a keringonel izgultam sztem életemben a legjobban h rejectelsz -e. Ahhoz is írtam szöveget meg elkuldtem Dávidot h tojásra felugyeljen h nehogy belezavarjon🥀🥀</strong>
+      </div>
+      <div class="note-entry">
+        <strong>csintam rengeteg note-ot rólad a naplomba h mit szeretsz és mit nemm😭:</strong><br>
+        - kedvenc kaja: tengeri cuccok, de szereti a steaket is<br>
+        - kedvenc orszag: szereti a mediterran feelinget<br>
+        - kedvenc film: kisasszonyok, valami isabeles, hunger games, meg azt mondta h az apuja meg o is szereti maestro christopher nolant<br>
+        - felelem: lovacskak🥰, meg huban kívül a természetes kutyák
+      </div>
+      <div class="note-entry" style="border-left-color: #d47b95;">
+        <strong>amugyyyy amikor nem voltál suliban mindig a Vikit vagy mást kerdezgettem arról h vajon én is tetszem neked🥀</strong>
+      </div>
+      <div class="bubble" data-next="page5">ugye nem vagyok sok🥺</div>
+    </div>
+  </div>
+
+  <!-- PAGE 5 -->
+  <div id="page5" class="page">
+    <div class="fade-in">
+      <p style="font-size:1.2rem; color:#7a3b4b;">Ez már lehet h tényleg sok de csináltam érveket h miért és miért ne jöjjek össze veled😭</p>
+      <div class="split-panel">
+        <div class="split-col">
+          <h3>Pro</h3>
+          <ul>
+            <li>gyönyörű szépp🥺💖</li>
+            <li>kedves</li>
+            <li>Rohadt okos☝️🤓</li>
+            <li>Szorgalmass és hajt az almaiert</li>
+            <li>Nagyon cuki (ha nem ragebaitel)</li>
+            <li>Lwk jó feleség alapanyag😂</li>
+            <li>Kuvaa talpraesett (én is felek tole)</li>
+          </ul>
+        </div>
+        <div class="split-col">
+          <h3>Kontra</h3>
+          <ul>
+            <li>O nem tud sok lenni és felek h megun és akk megint osszetorik a belsosegeim</li>
+            <li>Lö Fransz-ba megy és az elég nagy szivass</li>
+            <li>Hat a kontra kurva rövid volt na sebaj🥀🥀</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bubble" data-next="page6">Köviiii oldalllll</div>
+    </div>
+  </div>
+
+  <!-- PAGE 6 -->
+  <div id="page6" class="page">
+    <div class="fade-in">
+      <p style="font-size:1.5rem; line-height:1.6; color:#632d3f; font-family: 'Brush Script MT', cursive;">
+        szóvalll csakkk annyii h nagyonn szeretlekkk és szoljjj ha ez sok volt csak hat ezt teszed velem🤷‍♂️. Pusziii imadlakkkk💖💖💗💗💞💞💋
+      </p>
+      <div class="flex-center" style="margin-top:25px;">
+        <button class="fight-btn" id="btnYes" data-next="page7">Én isss🥰🥰🥰🥰💗💖💗</button>
+        <button class="fight-btn" id="btnOk">ok👍</button>
+      </div>
+      <p id="okCounter" style="margin-top:12px; font-size:0.9rem; color:#a1435a; opacity:0.6;">(nyomd az "ok"-t, ha bírod a szívdobogást)</p>
+    </div>
+  </div>
+
+  <!-- PAGE 7 (vége) -->
+  <div id="page7" class="page">
+    <div class="fade-in" style="padding: 20px 0;">
+      <div style="font-size:3rem; margin-bottom:10px;">💖✨</div>
+      <h2 style="font-family: 'Brush Script MT', cursive; font-size:3rem; color:#8f3a55;">Örökké szeretlek!</h2>
+      <p style="font-size:1.6rem; color:#632d3f; font-family: 'Brush Script MT', cursive;">A tied, örökké 💗</p>
+      <div style="margin-top:20px; font-size:2rem;">🥰💞</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ----- navigation -----
+    const pages = {
+      page1: document.getElementById('page1'),
+      page2: document.getElementById('page2'),
+      page3: document.getElementById('page3'),
+      page4: document.getElementById('page4'),
+      page5: document.getElementById('page5'),
+      page6: document.getElementById('page6'),
+      page7: document.getElementById('page7')
+    };
+
+    function showPage(id) {
+      Object.keys(pages).forEach(key => {
+        pages[key].classList.remove('active');
+      });
+      if (pages[id]) pages[id].classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // all "data-next" click listeners
+    document.querySelectorAll('[data-next]').forEach(el => {
+      el.addEventListener('click', function(e) {
+        const next = this.getAttribute('data-next');
+        if (next) showPage(next);
+      });
+    });
+
+    // page2 -> page3 via bubble
+    // page4 -> page5 etc already handled by data-next
+
+    // ---------- PAGE 3 fight: "Ehh" vs "Uuu de jo" ----------
+    const btnGood = document.getElementById('btnGood');
+    const btnMeh = document.getElementById('btnMeh');
+    let mehClicks = 0;
+    const MAX_MEH = 15;
+
+    function resizeFightButtons() {
+      const baseGood = 1.2;
+      const baseMeh = 1.2;
+      const goodScale = 1 + mehClicks * 0.25;
+      const mehScale = Math.max(0.2, 1 - mehClicks * 0.12);
+      btnGood.style.fontSize = (baseGood * goodScale) + 'rem';
+      btnGood.style.padding = (12 + mehClicks * 3) + 'px ' + (24 + mehClicks * 4) + 'px';
+      btnMeh.style.fontSize = (baseMeh * mehScale) + 'rem';
+      btnMeh.style.padding = (12 - mehClicks * 0.6) + 'px ' + (20 - mehClicks * 1.2) + 'px';
+      btnMeh.style.opacity = Math.min(1, Math.max(0.2, 1 - mehClicks * 0.08));
+      if (mehClicks >= MAX_MEH) {
+        btnMeh.style.pointerEvents = 'none';
+        btnMeh.style.opacity = '0.2';
+        btnMeh.innerText = 'ehh...';
+      } else {
+        btnMeh.style.pointerEvents = 'auto';
+      }
+      document.getElementById('mehCounter').innerText = mehClicks >= MAX_MEH ? '🤭 eleget nyomogattad, most már csak az "uuu de jo" maradt' : '(kattints az "ehh"-re, ha mersz)';
+    }
+
+    btnMeh.addEventListener('click', function(e) {
+      e.stopPropagation();
+      if (mehClicks < MAX_MEH) {
+        mehClicks++;
+        resizeFightButtons();
+        if (mehClicks >= MAX_MEH) {
+          // ha elérte a maxot, a jó gomb már óriási, de attól még lehet tovább menni
+          // a jó gomb data-next megmarad
+        }
+      }
+    });
+
+    btnGood.addEventListener('click', function(e) {
+      // ha a mehClicks elég nagy, a jó gomb már hatalmas, de akkor is működik
+      const next = this.getAttribute('data-next');
+      if (next) showPage(next);
+    });
+
+    // ha valaki rákattint az "ehh"-re, de már elérte maxot, ne csináljon semmit
+    // de a jó gombot ne blokkoljuk
+
+    // ---------- PAGE 6 fight: "ok" vs "Én is" ----------
+    const btnYes = document.getElementById('btnYes');
+    const btnOk = document.getElementById('btnOk');
+    let okClicks = 0;
+    const MAX_OK = 15;
+
+    function resizeOkButtons() {
+      const yesScale = 1 + okClicks * 0.28;
+      const okScale = Math.max(0.15, 1 - okClicks * 0.14);
+      btnYes.style.fontSize = (1.2 * yesScale) + 'rem';
+      btnYes.style.padding = (12 + okClicks * 4) + 'px ' + (24 + okClicks * 6) + 'px';
+      btnOk.style.fontSize = (1.2 * okScale) + 'rem';
+      btnOk.style.padding = (12 - okClicks * 0.8) + 'px ' + (20 - okClicks * 1.6) + 'px';
+      btnOk.style.opacity = Math.min(1, Math.max(0.15, 1 - okClicks * 0.09));
+      if (okClicks >= MAX_OK) {
+        btnOk.style.pointerEvents = 'none';
+        btnOk.style.opacity = '0.15';
+        btnOk.innerText = 'ok...';
+      } else {
+        btnOk.style.pointerEvents = 'auto';
+      }
+      document.getElementById('okCounter').innerText = okClicks >= MAX_OK ? '💕 már csak az "én is" maradt' : '(nyomd az "ok"-t, ha bírod)';
+    }
+
+    btnOk.addEventListener('click', function(e) {
+      e.stopPropagation();
+      if (okClicks < MAX_OK) {
+        okClicks++;
+        resizeOkButtons();
+        if (okClicks >= MAX_OK) {
+          // az "ok" eltűnik, csak "én is" marad
+        }
+      }
+    });
+
+    btnYes.addEventListener('click', function(e) {
+      const next = this.getAttribute('data-next');
+      if (next) showPage(next);
+    });
+
+    // ----- extra: a "peak romantika" és más buborékok már mennek data-next alapján -----
+
+    // egy kis extra: a page 4-en a "ugye nem vagyok sok" -> page5 már megy
+
+    // indításkor page1 aktív
+    showPage('page1');
+
+    // ha valamiért a fight gombok nem lennének jók, újra beállítjuk
+    // plusz a page3 és page6 fight inicializálása
+    window.addEventListener('load', function() {
+      resizeFightButtons();
+      resizeOkButtons();
+    });
+
+  })();
+</script>
+</body>
+</html>
